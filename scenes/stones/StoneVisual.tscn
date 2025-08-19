@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://bh8vkqfnp2345"]
+
+[ext_resource type="Script" uid="uid://cmim34v62ia4i" path="res://scenes/stones/StoneVisual.gd" id="1_stone"]
+
+[node name="StoneVisual" type="Node3D"]
+script = ExtResource("1_stone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="FlatBox" type="CSGBox3D" parent="MeshInstance3D"]
+use_collision = true
+
+[node name="StandingBox" type="CSGBox3D" parent="MeshInstance3D"]
+use_collision = true
+
+[node name="CapstoneCylinder" type="CSGCylinder3D" parent="MeshInstance3D"]
+use_collision = true

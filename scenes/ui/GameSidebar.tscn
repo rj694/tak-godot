@@ -1,0 +1,150 @@
+[gd_scene load_steps=5 format=3 uid="uid://bx7vqm2n8kfyj"]
+
+[ext_resource type="Script" path="res://scripts/ui/GameSidebar.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bo5hfg6g8j4xl" path="res://scenes/ui/PTNDisplay.tscn" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="GameSidebar" type="Control"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="SidebarContainer" type="Control" parent="."]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="PanelContainer" parent="SidebarContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ContentMargin" type="MarginContainer" parent="SidebarContainer/Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="SidebarContainer/Background/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Segment1" type="PanelContainer" parent="SidebarContainer/Background/ContentMargin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.125
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Segment1Margin" type="MarginContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment1"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Segment1Container" type="VBoxContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment1/Segment1Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="Segment2" type="PanelContainer" parent="SidebarContainer/Background/ContentMargin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.125
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Segment2Margin" type="MarginContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment2"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Segment2Container" type="VBoxContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment2/Segment2Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="Segment3" type="PanelContainer" parent="SidebarContainer/Background/ContentMargin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Segment3Margin" type="MarginContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment3"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PTNDisplay" parent="SidebarContainer/Background/ContentMargin/Content/Segment3/Segment3Margin" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Segment4" type="PanelContainer" parent="SidebarContainer/Background/ContentMargin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.125
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Segment4Margin" type="MarginContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment4"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Segment4Container" type="VBoxContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment4/Segment4Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="Segment5" type="PanelContainer" parent="SidebarContainer/Background/ContentMargin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.125
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Segment5Margin" type="MarginContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment5"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Segment5Container" type="VBoxContainer" parent="SidebarContainer/Background/ContentMargin/Content/Segment5/Segment5Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="ToggleButton" type="Button" parent="SidebarContainer"]
+custom_minimum_size = Vector2(30, 60)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "◀"
+flat = true

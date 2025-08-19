@@ -1,0 +1,155 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqvxklmn8jtp2"]
+
+[ext_resource type="Script" path="res://scripts/ui/GameSettings.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/themes/tak_theme.tres" id="2"]
+
+[node name="GameSettings" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.102, 0.082, 0.071, 1)
+
+[node name="GradientOverlay" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.165, 0.145, 0.129, 0.8)
+
+[node name="CentreContainer" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="SettingsPanel" type="PanelContainer" parent="CentreContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(520, 480)
+
+[node name="SettingsContainer" type="VBoxContainer" parent="CentreContainer/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TitleContainer" type="VBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/TitleContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 42
+text = "Game Settings"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/TitleContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.545, 0.451, 0.333, 1)
+theme_override_font_sizes/font_size = 14
+text = "Configure your game preferences"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CentreContainer/SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="SettingsGrid" type="VBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BoardSizeSection" type="VBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BoardSizeSectionTitle" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/BoardSizeSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+theme_override_font_sizes/font_size = 18
+text = "Board Configuration"
+
+[node name="BoardSizeContainer" type="HBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/BoardSizeSection"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="BoardSizeLabel" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/BoardSizeSection/BoardSizeContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+theme_override_font_sizes/font_size = 18
+text = "Board Size:"
+
+[node name="BoardSizeOption" type="OptionButton" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/BoardSizeSection/BoardSizeContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 40)
+theme_override_font_sizes/font_size = 18
+tooltip_text = "Select the board size for your game"
+selected = 2
+
+
+[node name="HSeparator2" type="HSeparator" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid"]
+layout_mode = 2
+
+[node name="NotificationsSection" type="VBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NotificationsSectionTitle" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+theme_override_font_sizes/font_size = 18
+text = "Display Options"
+
+[node name="NotificationContainer" type="HBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="NotificationLabel" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection/NotificationContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 0)
+theme_override_font_sizes/font_size = 18
+text = "Show Tak Notifications:"
+
+[node name="NotificationOption" type="OptionButton" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection/NotificationContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 40)
+theme_override_font_sizes/font_size = 18
+tooltip_text = "Choose whether to show Tak notifications"
+selected = 0
+
+[node name="NotificationHint" type="Label" parent="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.545, 0.451, 0.333, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "Alerts when a player is one move away from completing a road"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="CentreContainer/SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="CentreContainer/SettingsPanel/SettingsContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="CancelButton" type="Button" parent="CentreContainer/SettingsPanel/SettingsContainer/ButtonContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 54)
+theme_type_variation = "Secondary"
+text = "Cancel"
+tooltip_text = "Return to main menu (Esc)"
+
+[node name="CreateButton" type="Button" parent="CentreContainer/SettingsPanel/SettingsContainer/ButtonContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 54)
+text = "Create Game"
+tooltip_text = "Start the game with selected settings (Enter)"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[connection signal="item_selected" from="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/BoardSizeSection/BoardSizeContainer/BoardSizeOption" to="." method="_on_board_size_option_item_selected"]
+[connection signal="item_selected" from="CentreContainer/SettingsPanel/SettingsContainer/SettingsGrid/NotificationsSection/NotificationContainer/NotificationOption" to="." method="_on_notification_option_item_selected"]
+[connection signal="pressed" from="CentreContainer/SettingsPanel/SettingsContainer/ButtonContainer/CancelButton" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="CentreContainer/SettingsPanel/SettingsContainer/ButtonContainer/CreateButton" to="." method="_on_create_pressed"]

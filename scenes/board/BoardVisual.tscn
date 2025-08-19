@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://mm21rtjl0dii"]
+
+[ext_resource type="Script" path="res://scripts/infrastructure/visual/BoardVisual.gd" id="1_board"]
+
+[node name="BoardVisual" type="Node3D"]
+script = ExtResource("1_board")
+
+[node name="BasePlatform" type="CSGBox3D" parent="."]
+use_collision = true

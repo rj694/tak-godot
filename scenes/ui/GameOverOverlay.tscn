@@ -1,0 +1,131 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4k5w7nxvfmht"]
+
+[ext_resource type="Script" path="res://scripts/ui/GameOverOverlay.gd" id="1"]
+
+[node name="GameOverOverlay" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+mouse_filter = 1
+
+[node name="OverlayContainer" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 1
+theme_override_constants/separation = 20
+
+[node name="TitleContainer" type="PanelContainer" parent="OverlayContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+
+[node name="TitleLabel" type="Label" parent="OverlayContainer/TitleContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+
+[node name="WinnerContainer" type="PanelContainer" parent="OverlayContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+
+[node name="WinnerLabel" type="Label" parent="OverlayContainer/WinnerContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Winner: White"
+
+[node name="HSeparator" type="HSeparator" parent="OverlayContainer"]
+layout_mode = 2
+
+[node name="DetailsContainer" type="VBoxContainer" parent="OverlayContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="WinConditionLabel" type="Label" parent="OverlayContainer/DetailsContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Victory by Road"
+horizontal_alignment = 1
+
+[node name="StatsContainer" type="HBoxContainer" parent="OverlayContainer/DetailsContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="WhiteStats" type="VBoxContainer" parent="OverlayContainer/DetailsContainer/StatsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="WhiteHeader" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/WhiteStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "White"
+horizontal_alignment = 1
+
+[node name="WhiteFlats" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/WhiteStats"]
+layout_mode = 2
+text = "Flats controlled: 0"
+
+[node name="WhiteRemaining" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/WhiteStats"]
+layout_mode = 2
+text = "Stones remaining: 0"
+
+[node name="BlackStats" type="VBoxContainer" parent="OverlayContainer/DetailsContainer/StatsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="BlackHeader" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/BlackStats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Black"
+horizontal_alignment = 1
+
+[node name="BlackFlats" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/BlackStats"]
+layout_mode = 2
+text = "Flats controlled: 0"
+
+[node name="BlackRemaining" type="Label" parent="OverlayContainer/DetailsContainer/StatsContainer/BlackStats"]
+layout_mode = 2
+text = "Stones remaining: 0"
+
+[node name="MovesLabel" type="Label" parent="OverlayContainer/DetailsContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Game ended after 0 turns"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="OverlayContainer"]
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="OverlayContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="PlayAgainButton" type="Button" parent="OverlayContainer/ButtonContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes/font_size = 20
+text = "Play Again"
+
+[node name="ReturnToMenuButton" type="Button" parent="OverlayContainer/ButtonContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes/font_size = 20
+text = "Return to Menu"
+
+[connection signal="pressed" from="OverlayContainer/ButtonContainer/PlayAgainButton" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="OverlayContainer/ButtonContainer/ReturnToMenuButton" to="." method="_on_return_to_menu_pressed"]
